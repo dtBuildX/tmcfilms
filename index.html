@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="only light"/>
+<title>TMC Films – Wedding Videography</title>
+<style>
+  /* Force light mode always — ignores phone dark mode */
+  :root {
+    color-scheme: only light;
+    --ivory: #F9F5EF;
+    --cream: #EFE8DC;
+    --warm-brown: #8C6E52;
+    --deep-brown: #3C2A1E;
+    --gold: #C4A35A;
+    --gold-light: #E2C97E;
+    --text: #2A1F14;
+    --muted: #9A8A7A;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Trebuchet MS', Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; background: #F9F5EF; }
+  body {
+    background: #F9F5EF !important;
+    color: #2A1F14 !important;
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:200;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px;
+    background: rgba(249,245,239,0.97);
+    border-bottom: 1px solid rgba(196,163,90,0.18);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 13px 40px; }
+  .nav-logo {
+    font-family: var(--serif); font-size: 20px; font-style: italic;
+    color: var(--deep-brown); text-decoration: none; letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--deep-brown); text-decoration: none;
+    position: relative; padding-bottom: 3px;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:0; left:0;
+    width:0; height:1px; background:var(--gold); transition:width 0.3s;
+  }
+  .nav-links a:hover::after { width:100%; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--deep-brown); transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile nav drawer */
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(249,245,239,0.99);
+    border-bottom: 1px solid rgba(196,163,90,0.2);
+    z-index: 199; padding: 20px 0;
+    flex-direction: column; align-items: center; gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    width: 100%; text-align: center; padding: 14px 20px;
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--deep-brown); text-decoration: none;
+    border-bottom: 1px solid rgba(196,163,90,0.1);
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 110px 24px 60px;
+    position: relative; overflow: hidden;
+    background: var(--ivory);
+  }
+  .hero-bg-img {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.42); z-index: 0;
+  }
+  #hero::after {
+    content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background: linear-gradient(to bottom, rgba(30,15,5,0.38) 0%, rgba(20,10,3,0.22) 50%, rgba(10,5,2,0.6) 100%);
+  }
+
+  /* Rings — static, no animation */
+  .hero-ring {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:550px; height:550px; border-radius:50%;
+    border:1px solid rgba(196,163,90,0.22);
+    pointer-events:none; z-index:2;
+  }
+  .hero-ring::before {
+    content:''; position:absolute; inset:40px;
+    border-radius:50%; border:1px solid rgba(196,163,90,0.12);
+  }
+  .hero-ring::after {
+    content:''; position:absolute; inset:-60px;
+    border-radius:50%; border:1px solid rgba(196,163,90,0.07);
+  }
+
+  /* No particles */
+  .hero-particles { display:none; }
+
+  /* Hero text — fade in once on load only */
+  .hero-tag {
+    font-size:10px; letter-spacing:0.38em; text-transform:uppercase;
+    color:var(--gold-light); margin-bottom:20px;
+    position:relative; z-index:3;
+    opacity:0; animation:fadeUp 0.9s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family:var(--serif); font-size:clamp(58px,10vw,120px);
+    font-weight:normal; font-style:italic; line-height:0.9;
+    color:#fff; text-align:center;
+    position:relative; z-index:3;
+    opacity:0; animation:fadeUp 1s ease 0.5s forwards;
+    text-shadow:0 2px 24px rgba(0,0,0,0.55);
+  }
+  .hero-title strong {
+    font-style:normal; font-weight:normal; display:block;
+    font-size:0.5em; letter-spacing:0.28em;
+    color:var(--gold-light); margin-bottom:8px;
+  }
+  .hero-sub {
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    color:rgba(255,255,255,0.65); margin-top:22px;
+    position:relative; z-index:3;
+    opacity:0; animation:fadeUp 1s ease 0.8s forwards;
+  }
+  .hero-line {
+    width:1px; height:50px;
+    background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+    margin:28px auto;
+    position:relative; z-index:3;
+    opacity:0; animation:fadeUp 1s ease 1s forwards;
+  }
+
+  /* Hero social icons */
+  .hero-socials {
+    display:flex; gap:14px; align-items:center;
+    position:relative; z-index:3; margin-top:18px;
+    opacity:0; animation:fadeUp 1s ease 0.9s forwards;
+  }
+  .hero-social {
+    width:40px; height:40px; border-radius:50%;
+    border:1px solid rgba(196,163,90,0.45);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(226,201,126,0.75);
+    background:rgba(196,163,90,0.08);
+    text-decoration:none;
+    transition:background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
+  }
+  .hero-social:hover {
+    background:rgba(196,163,90,0.22);
+    border-color:var(--gold-light);
+    color:var(--gold-light);
+    transform:translateY(-2px);
+  }
+  @keyframes fadeUp {
+    from{ opacity:0; transform:translateY(20px); }
+    to  { opacity:1; transform:translateY(0); }
+  }
+
+  /* Showreel card */
+  .showreel-wrap {
+    width: min(500px, 88vw);
+    margin: 0 auto;
+    position:relative; z-index:3;
+    opacity:0; animation:fadeUp 1s ease 1.2s forwards;
+  }
+  .showreel-card {
+    border-radius:4px; overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(196,163,90,0.18);
+    cursor:pointer;
+  }
+  .showreel-thumb {
+    position:relative; overflow:hidden; background:#2A1F14;
+  }
+  .showreel-thumb-img {
+    width:100%; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    transition:transform 0.5s;
+  }
+  .showreel-card:hover .showreel-thumb-img { transform:scale(1.04); }
+  .showreel-overlay {
+    position:absolute; inset:0;
+    background:rgba(20,10,4,0.38);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px;
+    transition:background 0.3s;
+  }
+  .showreel-card:hover .showreel-overlay { background:rgba(20,10,4,0.55); }
+  .play-circle {
+    width:60px; height:60px; border-radius:50%;
+    border:1.5px solid rgba(196,163,90,0.8);
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(196,163,90,0.15); transition:all 0.3s;
+  }
+  .play-circle svg { margin-left:4px; }
+  .showreel-card:hover .play-circle { background:rgba(196,163,90,0.35); transform:scale(1.08); }
+  .play-text { font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(226,201,126,0.85); }
+  .showreel-info {
+    background:var(--ivory);
+    padding:13px 18px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .showreel-info h3 {
+    font-family:var(--serif); font-size:16px; font-style:italic;
+    font-weight:normal; color:var(--deep-brown);
+  }
+  .showreel-info p { font-size:10px; letter-spacing:0.1em; color:var(--muted); margin-top:2px; }
+  .showreel-play-hint {
+    font-size:9px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:5px;
+  }
+
+  /* View Love Stories button */
+  .hero-cta-wrap {
+    position:relative; z-index:3; margin-top:22px;
+    opacity:0; animation:fadeUp 1s ease 1.4s forwards;
+  }
+  .hero-cta {
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 36px;
+    border:1px solid rgba(196,163,90,0.55);
+    color:var(--gold-light);
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    text-decoration:none; border-radius:2px;
+    background:rgba(196,163,90,0.08);
+    transition:background 0.3s, border-color 0.3s;
+  }
+  .hero-cta:hover { background:rgba(196,163,90,0.2); border-color:var(--gold-light); }
+
+  /* ── SHARED ── */
+  .eyebrow { font-size:10px; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+  .section-title { font-family:var(--serif); font-size:clamp(32px,4.5vw,54px); font-weight:normal; font-style:italic; line-height:1.1; color:var(--deep-brown); }
+  .section-title strong { font-style:normal; font-weight:normal; color:var(--warm-brown); }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background:var(--cream); padding:90px 40px; }
+  .portfolio-head { text-align:center; margin-bottom:52px; }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:1100px; margin:0 auto; }
+
+  .film-card {
+    cursor:pointer; border-radius:3px; overflow:hidden;
+    box-shadow:0 4px 20px rgba(60,42,30,0.1);
+    transition:transform 0.35s, box-shadow 0.35s; background:var(--ivory);
+  }
+  .film-card:hover { transform:translateY(-6px); box-shadow:0 14px 44px rgba(60,42,30,0.17); }
+  /* hidden cards */
+  .film-card.hidden { display:none; }
+
+  .film-thumb { position:relative; overflow:hidden; background:#3C2A1E; }
+  /* Thumbnail image — auto-pulled from YouTube */
+  .film-thumb img {
+    width:100%; display:block;
+    aspect-ratio:16/9; object-fit:cover;
+    transition:transform 0.5s;
+  }
+  .film-card:hover .film-thumb img { transform:scale(1.04); }
+  .film-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top,rgba(42,31,20,0.82) 0%,transparent 55%);
+    display:flex; align-items:flex-end; padding:16px;
+    opacity:0; transition:opacity 0.3s;
+  }
+  .film-card:hover .film-overlay { opacity:1; }
+  .play-sm {
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid rgba(226,201,126,0.7);
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(196,163,90,0.18); color:var(--gold-light);
+  }
+  .film-info { padding:14px 18px; }
+  .film-info h3 { font-family:var(--serif); font-size:17px; font-style:italic; font-weight:normal; color:var(--deep-brown); }
+  .film-info p { font-size:11px; letter-spacing:0.1em; color:var(--muted); margin-top:3px; }
+
+  /* View More / Less buttons */
+  .view-more-wrap { text-align:center; margin-top:40px; }
+  .view-more-btn {
+    display:inline-flex; align-items:center; gap:9px;
+    padding:13px 34px;
+    border:1px solid rgba(140,110,82,0.35);
+    background:transparent; color:var(--warm-brown);
+    font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+    cursor:pointer; border-radius:2px;
+    transition:background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .view-more-btn:hover { background:var(--deep-brown); border-color:var(--deep-brown); color:var(--gold-light); }
+
+  /* ── VIDEO MODAL ── */
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(10,5,2,0.94); z-index:300; align-items:center; justify-content:center; padding:24px; }
+  .modal-bg.open { display:flex; }
+  .modal-inner { width:min(860px,100%); position:relative; }
+  .modal-video { position:relative; padding-top:56.25%; background:#000; }
+  .modal-video iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+  .modal-close {
+    position:absolute; top:-44px; right:0;
+    background:none; border:none; color:rgba(239,232,220,0.7);
+    cursor:pointer; font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+    display:flex; align-items:center; gap:7px; transition:color 0.2s;
+  }
+  .modal-close:hover { color:var(--cream); }
+
+  /* ── ABOUT ── */
+  #about-section { background:var(--ivory); padding:100px 40px; }
+  .about-inner { display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:center; max-width:1000px; margin:0 auto; }
+  .about-img-wrap { position:relative; }
+  .about-img-box {
+    position:relative; width:100%; max-width:280px;
+    aspect-ratio:3/4;
+    background:linear-gradient(135deg,#3C2A1E 0%,#6A4E35 100%);
+    border-radius:3px; overflow:hidden;
+  }
+  .about-img-box img { width:100%; height:100%; object-fit:cover; display:block; }
+  .about-img-label {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+    color:rgba(196,163,90,0.4);
+  }
+  .about-corner { position:absolute; bottom:-18px; right:-18px; width:130px; height:130px; border:1px solid rgba(196,163,90,0.22); border-radius:2px; z-index:-1; }
+  .about-corner::before { content:''; position:absolute; inset:10px; border:1px solid rgba(196,163,90,0.1); }
+  .about-text p { font-size:15px; line-height:1.88; color:#5A4535; margin-top:22px; }
+  .stats-row { display:flex; gap:36px; margin-top:38px; padding-top:32px; border-top:1px solid rgba(196,163,90,0.2); }
+  .stat-num { font-family:var(--serif); font-size:40px; font-style:italic; color:var(--warm-brown); line-height:1; display:block; }
+  .stat-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; display:block; }
+
+  /* About socials */
+  .about-socials { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .about-social-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px;
+    border:1px solid rgba(140,110,82,0.25); border-radius:2px;
+    text-decoration:none; font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--warm-brown);
+    transition:background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .about-social-btn:hover { background:var(--deep-brown); border-color:var(--deep-brown); color:var(--gold-light); }
+
+  /* ── PORTRAIT VIDEO CARDS ── */
+  .portrait-row {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+    max-width:1100px; margin:20px auto 40px;
+  }
+  .film-card-portrait {
+    cursor:pointer; border-radius:3px; overflow:hidden;
+    box-shadow:0 4px 20px rgba(60,42,30,0.1);
+    transition:transform 0.35s, box-shadow 0.35s; background:var(--ivory);
+  }
+  .film-card-portrait:hover { transform:translateY(-6px); box-shadow:0 14px 44px rgba(60,42,30,0.17); }
+  .film-thumb-portrait {
+    position:relative; overflow:hidden; background:#3C2A1E;
+    aspect-ratio:9/16;
+  }
+  .film-thumb-portrait img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s; }
+  .film-card-portrait:hover .film-thumb-portrait img { transform:scale(1.04); }
+
+  /* Centered play icon for ALL cards */
+  .play-center {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px;
+    background:rgba(10,5,2,0.16);
+    transition:background 0.3s;
+  }
+  .film-card:hover .play-center,
+  .film-card-portrait:hover .play-center { background:rgba(20,10,4,0.52); }
+  .play-center-circle {
+    width:52px; height:52px; border-radius:50%;
+    border:1.5px solid rgba(226,201,126,0.85);
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(196,163,90,0.15); transition:all 0.3s;
+  }
+  .play-center-circle svg { margin-left:4px; }
+  .film-card:hover .play-center-circle,
+  .film-card-portrait:hover .play-center-circle { background:rgba(196,163,90,0.32); transform:scale(1.08); }
+  .play-center-text {
+    font-size:9px; letter-spacing:0.26em; text-transform:uppercase;
+    color:rgba(226,201,126,0.85);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background:var(--deep-brown); padding:100px 40px; }
+  .testimonials-head { text-align:center; margin-bottom:60px; }
+  .testimonials-head .eyebrow { color:var(--gold-light); }
+  .testimonials-head .section-title { color:var(--ivory); }
+  .testimonials-head .section-title strong { color:var(--gold-light); }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1100px; margin:0 auto; }
+  .tcard { background:rgba(255,255,255,0.04); border:1px solid rgba(196,163,90,0.14); border-radius:3px; padding:32px 28px; transition:background 0.3s,border-color 0.3s; }
+  .tcard:hover { background:rgba(255,255,255,0.07); border-color:rgba(196,163,90,0.3); }
+  .stars { color:var(--gold); font-size:13px; letter-spacing:2px; margin-bottom:14px; }
+  .big-quote { font-family:var(--serif); font-size:64px; line-height:0.4; color:rgba(196,163,90,0.18); display:block; margin-bottom:18px; }
+  .tcard-text { font-family:var(--serif); font-size:16px; font-style:italic; line-height:1.76; color:rgba(239,232,220,0.82); }
+  .tcard-author { margin-top:22px; padding-top:18px; border-top:1px solid rgba(196,163,90,0.12); }
+  .tcard-author strong { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); font-weight:normal; }
+  .tcard-author span { display:block; font-size:11px; color:rgba(154,138,122,0.65); margin-top:3px; }
+
+  /* ── CONTACT ── */
+  #contact { background:var(--ivory); padding:100px 40px; }
+  .contact-inner { max-width:700px; margin:0 auto; text-align:center; }
+  .contact-lead { font-size:15px; color:var(--muted); line-height:1.85; margin-top:16px; margin-bottom:36px; }
+  .contact-socials { display:flex; justify-content:center; gap:12px; margin-bottom:44px; flex-wrap:wrap; }
+  .contact-social-btn {
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px;
+    border:1px solid rgba(140,110,82,0.25); border-radius:2px;
+    text-decoration:none; font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--warm-brown); transition:background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .contact-social-btn:hover { background:var(--deep-brown); border-color:var(--deep-brown); color:var(--gold-light); }
+  .cform { display:grid; grid-template-columns:1fr 1fr; gap:16px; text-align:left; }
+  .fg { display:flex; flex-direction:column; gap:6px; }
+  .fg.full { grid-column:1/-1; }
+  .fg label { font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:var(--warm-brown); }
+  .fg input,.fg textarea,.fg select {
+    background:#F9F5EF !important; border:none;
+    border-bottom:1px solid rgba(140,110,82,0.3);
+    padding:10px 0; font-size:14px; color:var(--text) !important; outline:none; width:100%;
+    transition:border-color 0.3s; -webkit-appearance:none; appearance:none;
+  }
+  .fg select { cursor:pointer; color:var(--muted) !important; }
+  .fg select option { background:#F9F5EF; color:var(--text); }
+  .fg input:focus,.fg textarea:focus,.fg select:focus { border-color:var(--gold); }
+  .fg textarea { resize:vertical; min-height:100px; }
+  .send-btn {
+    grid-column:1/-1; margin-top:14px; padding:16px 48px;
+    background:var(--deep-brown); color:var(--cream); border:none;
+    font-size:11px; letter-spacing:0.26em; text-transform:uppercase;
+    cursor:pointer; border-radius:2px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    transition:background 0.3s, transform 0.2s;
+  }
+  .send-btn:hover { background:var(--warm-brown); transform:translateY(-1px); }
+  .send-btn svg { transition:transform 0.3s; }
+  .send-btn:hover svg { transform:translateX(4px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--deep-brown); padding:44px 40px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:20px;
+    border-top:1px solid rgba(196,163,90,0.1);
+  }
+  .f-logo { font-family:var(--serif); font-size:18px; font-style:italic; color:var(--cream); }
+  .f-logo span { color:var(--gold); }
+  .f-copy { font-size:11px; letter-spacing:0.1em; color:rgba(154,138,122,0.5); }
+  .f-credit {
+    font-size:10px; letter-spacing:0.12em;
+    color:rgba(154,138,122,0.35);
+  }
+  .f-credit span {
+    color:rgba(196,163,90,0.55);
+    letter-spacing:0.15em;
+    font-style:italic;
+  }
+  .f-socials { display:flex; gap:14px; align-items:center; }
+  .f-social-icon {
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid rgba(196,163,90,0.2);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(226,201,126,0.5); text-decoration:none;
+    transition:background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .f-social-icon:hover { background:rgba(196,163,90,0.15); border-color:var(--gold); color:var(--gold-light); }
+
+  /* ── BACK TO TOP BUTTON ── */
+  #backToTop {
+    position:fixed; bottom:28px; right:24px; z-index:150;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--deep-brown);
+    border:1px solid rgba(196,163,90,0.35);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-light); cursor:pointer;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.3s, transform 0.3s, background 0.25s;
+    box-shadow:0 4px 18px rgba(0,0,0,0.25);
+  }
+  #backToTop.visible { opacity:1; pointer-events:all; }
+  #backToTop:hover { background:var(--warm-brown); transform:translateY(-2px); }
+
+  /* ── REVEAL ── */
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  /* ── MOBILE ONLY ── */
+  @media (max-width:768px) {
+    nav { padding:14px 20px; }
+    nav.scrolled { padding:10px 20px; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+
+    #hero { padding:90px 18px 50px; min-height:100svh; }
+    .hero-ring { width:240px; height:240px; }
+    .hero-title { font-size:clamp(52px,16vw,80px); }
+    .showreel-wrap { width:100%; }
+    .hero-cta { font-size:10px; padding:12px 26px; }
+
+    #portfolio { padding:60px 18px; }
+    .portfolio-grid { grid-template-columns:1fr 1fr; gap:10px; }
+    .portrait-row { grid-template-columns:1fr 1fr; gap:10px; max-width:100%; margin:10px auto 0; }
+    .film-info { padding:10px 12px; }
+    .film-info h3 { font-size:13px; }
+    .film-info p { font-size:10px; }
+    .film-card:nth-child(n) { margin-top:0; }
+
+    #about-section { padding:60px 18px; }
+    .about-inner { grid-template-columns:1fr; gap:36px; }
+    .about-img-wrap { order:1; justify-content:center; }
+    .about-text { order:2; }
+    .about-img-box { max-width:220px; }
+    .about-corner { display:none; }
+    .stats-row { gap:22px; }
+    .stat-num { font-size:34px; }
+    .portrait-row { grid-template-columns:1fr 1fr; gap:12px; max-width:100%; }
+
+    #testimonials { padding:60px 18px; }
+    .testimonials-grid { grid-template-columns:1fr; gap:16px; }
+
+    #contact { padding:60px 18px; }
+    .cform { grid-template-columns:1fr; }
+    .fg.full { grid-column:auto; }
+    .send-btn { grid-column:auto; width:100%; }
+    .contact-socials { gap:8px; }
+    .contact-social-btn { padding:10px 14px; font-size:10px; }
+
+    footer { flex-direction:column; align-items:center; text-align:center; padding:30px 18px; }
+    .f-credit { text-align:center; }
+    #backToTop { bottom:20px; right:16px; width:40px; height:40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">TMC <span>Films</span></a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Films</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#portfolio"     onclick="closeMenu()">Films</a>
+  <a href="#testimonials"  onclick="closeMenu()">Testimonials</a>
+  <a href="#about-section" onclick="closeMenu()">About</a>
+  <a href="#contact"       onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- TO USE YOUR OWN PHOTO: put your image in the same folder as this file,
+       then in the CSS find .hero-bg-img and change the url() to your filename -->
+  <div class="hero-bg-img"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-ring"></div>
+  <p class="hero-tag">Wedding Cinematography</p>
+  <h1 class="hero-title"><strong>TMC</strong>Films</h1>
+  <p class="hero-sub">Capturing love in every frame</p>
+
+  <!-- HERO SOCIALS -->
+  <div class="hero-socials">
+    <a class="hero-social" href="https://instagram.com/_tmcfilms" target="_blank" rel="noopener" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+      </svg>
+    </a>
+    <a class="hero-social" href="https://tiktok.com/@tmcfilms_" target="_blank" rel="noopener" title="TikTok">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
+      </svg>
+    </a>
+    <a class="hero-social" href="https://wa.me/2348147873750" target="_blank" rel="noopener" title="WhatsApp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-line"></div>
+
+  <!-- SHOWREEL CARD -->
+  <div class="showreel-wrap">
+    <div class="showreel-card" onclick="window.open('https://www.youtube.com/watch?v=Y9mJuw82_js','_blank')">
+      <div class="showreel-thumb">
+        <img class="showreel-thumb-img"
+             src="https://img.youtube.com/vi/Y9mJuw82_js/maxresdefault.jpg"
+             onerror="this.src='https://img.youtube.com/vi/Y9mJuw82_js/hqdefault.jpg'"
+             alt="TMC Films Showreel"/>
+        <div class="showreel-overlay">
+          <div class="play-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/>
+            </svg>
+          </div>
+          <p class="play-text">Play Showreel</p>
+        </div>
+      </div>
+      <div class="showreel-info">
+        <div>
+          <h3>TMC Films Showreel 2025</h3>
+          <p>Best of 2025</p>
+        </div>
+        <div class="showreel-play-hint">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+          Watch
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BUTTON -->
+  <div class="hero-cta-wrap">
+    <a class="hero-cta" href="#portfolio">
+      View Love Stories
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- PORTFOLIO / OUR FILMS -->
+<section id="portfolio">
+  <div class="portfolio-head reveal">
+    <p class="eyebrow">Selected Works</p>
+    <h2 class="section-title"><strong>Our</strong> Films</h2>
+  </div>
+  <div class="portfolio-grid" id="filmGrid">
+
+    <!-- FILM CARD — replace VIDEO_ID with YouTube ID, thumbnail auto-loads -->
+
+    <div class="film-card reveal" onclick="openModal('Q0i424jDT6Y')">
+      <div class="film-thumb">
+        <img src="https://img.youtube.com/vi/Q0i424jDT6Y/hqdefault.jpg" alt="Boluwatife & Dare" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>Boluwatife &amp; Dare</h3><p>FULL WEDDING FILM</p></div>
+    </div>
+
+    <div class="film-card reveal" onclick="openModal('FcULprqWxMk')">
+      <div class="film-thumb">
+        <img src="https://img.youtube.com/vi/FcULprqWxMk/hqdefault.jpg" alt="CC Affairs" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>CC Affairs</h3><p>SHORT HIGHLIGHT</p></div>
+    </div>
+
+    <div class="film-card reveal" onclick="openModal('4wU0YTwaKxo')">
+      <div class="film-thumb">
+        <img src="https://img.youtube.com/vi/4wU0YTwaKxo/hqdefault.jpg" alt="Rolayo & Jimi" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>Rolayo &amp; Jimi</h3><p>SHORT HIGHLIGHT</p></div>
+    </div>
+
+    <div class="film-card reveal" onclick="openModal('XbKj6frqXzU')">
+      <div class="film-thumb">
+        <img src="https://img.youtube.com/vi/XbKj6frqXzU/hqdefault.jpg" alt="Rolayo & Jimi" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>Rolayo &amp; Jimi II</h3><p>SHORT HIGHLIGHT</p></div>
+    </div>
+
+  </div>
+
+  <!-- PORTRAIT VIDEOS — 2 cards shown below the 3 landscape ones -->
+  <div class="portrait-row" id="portraitRow">
+    <div class="film-card-portrait reveal" onclick="openModal('xKHiZ-w8DAs')">
+      <div class="film-thumb-portrait">
+        <img src="https://img.youtube.com/vi/xKHiZ-w8DAs/hqdefault.jpg" alt="Portrait Film 1" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>Wuraola &amp; Olatunji</h3><p>PROPOSAL HIGHLIGHT</p></div>
+    </div>
+    <div class="film-card-portrait reveal" onclick="openModal('z_hXgJf1X84')">
+      <div class="film-thumb-portrait">
+        <img src="https://img.youtube.com/vi/z_hXgJf1X84/hqdefault.jpg" alt="Portrait Film 2" loading="lazy"/>
+        <div class="play-center">
+          <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+          <span class="play-center-text">Play Video</span>
+        </div>
+      </div>
+      <div class="film-info"><h3>Bosede &amp; Kayode</h3><p>SHORT HIGHLIGHT</p></div>
+    </div>
+  </div>
+
+  <!-- EXTRA VIDEOS (hidden until View More clicked) -->
+  <div id="extraFilmGrid" style="display:none;">
+
+    <div class="portfolio-grid" style="margin-top:40px;">
+      <div class="film-card reveal" onclick="openModal('T5lxk03doac')">
+        <div class="film-thumb">
+          <img src="https://img.youtube.com/vi/T5lxk03doac/hqdefault.jpg" alt="Nadia & Tom" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Rolayo &amp; Jimi TRAD</h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+      <div class="film-card reveal" onclick="openModal('QFu7ab5ZWwU')">
+        <div class="film-thumb">
+          <img src="https://img.youtube.com/vi/QFu7ab5ZWwU/hqdefault.jpg" alt="Priya & Michael" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Bosede &amp; Kayode - Wedding day Surprise </h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+      <div class="film-card reveal" onclick="openModal('ODXuIpHxZZs')">
+        <div class="film-thumb">
+          <img src="https://img.youtube.com/vi/ODXuIpHxZZs/hqdefault.jpg" alt="Zara & Leo" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Olaide  &amp; Olakitan</h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+      <div class="film-card reveal" onclick="openModal('WN4AuEVCYcg')">
+        <div class="film-thumb">
+          <img src="https://img.youtube.com/vi/WN4AuEVCYcg/hqdefault.jpg" alt="Zara & Leo" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Oluwafunmike  &amp; Ayokunlemi - TRAD</h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+    </div>
+
+    <div class="portrait-row" style="margin-bottom:40px;">
+      <div class="film-card-portrait reveal" onclick="openModal('4eeCx1tOKvA')">
+        <div class="film-thumb-portrait">
+          <img src="https://img.youtube.com/vi/4eeCx1tOKvA/hqdefault.jpg" alt="Portrait Film 3" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Bosede &amp; Kayode - WHITE</h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+      <div class="film-card-portrait reveal" onclick="openModal('_JTsDPtJPAM')">
+        <div class="film-thumb-portrait">
+          <img src="https://img.youtube.com/vi/_JTsDPtJPAM/hqdefault.jpg" alt="Portrait Film 4" loading="lazy"/>
+          <div class="play-center">
+            <div class="play-center-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="rgba(226,201,126,0.95)"/></svg></div>
+            <span class="play-center-text">Play Video</span>
+          </div>
+        </div>
+        <div class="film-info"><h3>Bosede in Robe</h3><p>SHORT HIGHLIGHT</p></div>
+      </div>
+    </div>
+
+    <!-- ADD MORE VIDEOS HERE — paste more portfolio-grid or portrait-row blocks above this line -->
+
+  </div>
+
+  <!-- View More / View Less — always stays here -->
+  <div class="view-more-wrap">
+    <button class="view-more-btn" id="viewMoreBtn" onclick="toggleFilms()">
+      View More Films
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="modal-bg" id="videoModal" onclick="closeModal(event)">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+      Close
+    </button>
+    <div class="modal-video" id="modalInner"></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-head reveal">
+    <p class="eyebrow">Kind Words</p>
+    <h2 class="section-title"><strong>Love</strong> Stories</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="tcard reveal">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <span class="big-quote">&ldquo;</span>
+      <p class="tcard-text">Working with TMC Films was the best decision we made for our wedding. Every time we watch our film, we fall in love all over again. </p>
+      <div class="tcard-author"><strong>Boluwatife &amp; Dare</strong><span></span></div>
+    </div>
+    
+    
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about-section">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-box">
+        <!-- Replace with your photo: <img src="your-photo.jpg" alt="Your Name"/> -->
+        <div class="about-img-label"><img src="images/about.jpg" alt="Your Name"/>
+      </div>
+      <div class="about-corner"></div>
+    </div>
+    <div class="about-text reveal">
+      <p class="eyebrow">About Me</p>
+      <h2 class="section-title">Crafting Love Stories <br/><strong>Through</strong> Film</h2>
+      <p>I’m a wedding filmmaker passionate about capturing genuine moments and turning them into timeless cinematic stories. My approach blends emotion, storytelling, and intentional visuals to create films that feel authentic, elegant, and deeply personal.</p>
+      <p>More than documenting a wedding day, I create films that let you relive the feeling of it for years to come.</p>
+      <div class="stats-row">
+        <div><span class="stat-num">120+</span><span class="stat-label">Weddings Filmed</span></div>
+        <div><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
+        <div><span class="stat-num"></span><span class="stat-label"></span></div>
+      </div>
+      <!-- Social buttons under about -->
+      <div class="about-socials">
+        <a class="about-social-btn" href="https://instagram.com/_tmcfilms" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a class="about-social-btn" href="https://tiktok.com/@tmcfilms_" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          TikTok
+        </a>
+        <a class="about-social-btn" href="https://wa.me/2348147873750" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="eyebrow reveal">Get in Touch</p>
+    <h2 class="section-title reveal"><strong>Let's Tell</strong> Your Story</h2>
+    <p class="contact-lead reveal">Every love story deserves to be remembered beautifully. Reach out below or find me on socials.</p>
+    <div class="contact-socials reveal">
+      <a class="contact-social-btn" href="https://instagram.com/_tmcfilms" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a class="contact-social-btn" href="https://tiktok.com/@tmcfilms_" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+        TikTok
+      </a>
+      <a class="contact-social-btn" href="https://wa.me/2348147873750" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="cform reveal">
+      <div class="fg"><label>Your Name</label><input id="f-name" type="text" placeholder="e.g. Sophie &amp; James"/></div>
+      <div class="fg"><label>Email Address</label><input id="f-email" type="email" placeholder="hello@example.com"/></div>
+      <div class="fg"><label>Wedding Date</label><input id="f-date" type="date"/></div>
+      <div class="fg"><label>Wedding Location</label><input id="f-location" type="text" placeholder="Venue / City / Country"/></div>
+      <div class="fg full">
+        <label>Package Interest</label>
+        <select id="f-package">
+          <option value="" disabled selected>Select a package...</option>
+          <option>Highlight Film (3–5 min)</option>
+          <option>Feature Film (10–15 min)</option>
+          <option>Full Day Coverage</option>
+          <option>Destination Wedding</option>
+          <option>Not sure yet — let's talk</option>
+        </select>
+      </div>
+      <div class="fg full"><label>Tell me about your wedding</label><textarea id="f-message" placeholder="Share your vision, style, and any special details..."></textarea></div>
+      <button class="send-btn" type="button" onclick="sendToWhatsApp()">
+        Send Enquiry via WhatsApp
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">TMC <span>Films</span></span>
+  <p class="f-copy">&copy; 2025 TMC Films &middot; All rights reserved</p>
+  <div class="f-socials">
+    <a class="f-social-icon" href="https://instagram.com/_tmcfilms" target="_blank" rel="noopener" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+    </a>
+    <a class="f-social-icon" href="https://tiktok.com/@tmcfilms_" target="_blank" rel="noopener" title="TikTok">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+    </a>
+    <a class="f-social-icon" href="https://wa.me/2348147873750" target="_blank" rel="noopener" title="WhatsApp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+  </div>
+  <p class="f-credit">Designed &amp; Developed by <a href="https://linkedin.com/in/dtbuildx" target="_blank" style="color:#C4A35A;text-decoration:underline;text-underline-offset:3px;letter-spacing:0.15em;">dtBuildX</a></div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>
+
+<script>
+  /* ── Navbar scroll ── */
+  var nav = document.getElementById('navbar');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  /* ── Hamburger menu ── */
+  function closeMenu(){
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  document.getElementById('hamburger').addEventListener('click', function(){
+    this.classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  /* ── Scroll reveal ── */
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, i){
+      if(entry.isIntersecting){
+        setTimeout(function(){ entry.target.classList.add('visible'); }, i * 90);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  /* ── Video — open on YouTube ── */
+  function openModal(id){
+    window.open('https://www.youtube.com/watch?v='+id, '_blank');
+  }
+
+  /* ── View More / Less films ── */
+  var expanded = false;
+  function toggleFilms(){
+    expanded = !expanded;
+    var extraGrid = document.getElementById('extraFilmGrid');
+    var btn = document.getElementById('viewMoreBtn');
+    extraGrid.style.display = expanded ? 'contents' : 'none';
+    if(expanded){
+      extraGrid.querySelectorAll('.reveal').forEach(function(c){
+        setTimeout(function(){ c.classList.add('visible'); }, 100);
+      });
+    }
+    btn.innerHTML = expanded
+      ? 'View Less <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15"/></svg>'
+      : 'View More Films <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>';
+  }
+
+  /* ── Send enquiry to WhatsApp ── */
+  function sendToWhatsApp(){
+    var name     = document.getElementById('f-name').value.trim();
+    var email    = document.getElementById('f-email').value.trim();
+    var date     = document.getElementById('f-date').value;
+    var location = document.getElementById('f-location').value.trim();
+    var pkg      = document.getElementById('f-package').value;
+    var message  = document.getElementById('f-message').value.trim();
+
+    if(!name){ alert('Please enter your name.'); return; }
+
+    var text = '👋 Hello TMC Films!\n\n'
+      + '📝 *New Enquiry*\n\n'
+      + '👤 *Name:* ' + (name || '—') + '\n'
+      + '📧 *Email:* ' + (email || '—') + '\n'
+      + '📅 *Wedding Date:* ' + (date || '—') + '\n'
+      + '📍 *Location:* ' + (location || '—') + '\n'
+      + '🎬 *Package:* ' + (pkg || '—') + '\n\n'
+      + '💬 *Message:*\n' + (message || '—');
+
+    /* ── REPLACE YOUR_NUMBER below with your WhatsApp number including country code
+          Example Nigeria: 2348012345678 (no + or spaces) ── */
+    var phone = '2348147873750';
+    var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
